@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% if '/edit/' in request.path %}
+        <h1>Отредактируйте свою запись</h1>
+    {% elif '/delete/' in request.path %}
+        <h1>Удалите запись</h1>
+    {% else %}
+        <h1>Создайте запись</h1>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {% if '/delete/' in request.path %}
+            {{ form.instance.id }}
+            {{ form.instance.sender_id }}
+            {{ form.instance.recipient_id }}
+            {{ form.instance.title }}
+            {{ form.instance.text }}
+        {% else %}
+            <table>
+                {{ form }}
+            </table>
+        {% endif %}
+        <input type="submit" value="Отправить">
+        
+    </form>
+{% endblock %}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Mail App</title>
+    <style>
+        /* Общий контейнер страницы */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Верхняя панель */
+        .header {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            background-color: #f5f5f5ff;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* Круглая иконка профиля */
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ccc;
+        }
+
+        /* Основной контейнер: sidebar + content */
+        .page {
+            display: flex;
+            height: calc(100vh - 60px);
+        }
+
+        /* Левая панель (меню) */
+        .sidebar {
+            width: 220px;
+            background-color: #fafafa;
+            border-right: 1px solid #ddd;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Кнопки меню */
+        .menu-button {
+            display: block;
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: #e0e0e0;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            width: 100%;
+        }
+
+        /* Правая часть (основной контент) */
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Верхняя панель -->
+    <div class="header">
+        <!-- Иконка профиля (круглая кнопка слева сверху) -->
+        <div class="profile-icon"></div>
+    </div>
+
+    <!-- Основная область страницы -->
+    <div class="page">
+
+        <!-- Левая панель (меню навигации) -->
+        <div class="sidebar">
+            <!-- Кнопка "Отправить сообщение" -->
+            <button class="menu-button"><a href="{% url 'mail:send_message' %}">Отправить сообщение</a></button>
+
+            <!-- Кнопка "Входящие" -->
+            <button class="menu-button"><a href="{% url 'mail:archive' %}">Архив</a></button>
+
+            <!-- Кнопка "Исходящие" -->
+            <button class="menu-button"><a href="{% url 'mail:basket' %}">Корзина</a></button>
+
+            <!-- Кнопка "Все сообщения" -->
+            <button class="menu-button"><a href="{% url 'mail:homepage' %}">Все сообщения</a></button>
+        </div>
+
+        <!-- Правая часть (меняющийся контент страницы) -->
+        <div class="content">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+    </div>
+
+</body>
+</html>

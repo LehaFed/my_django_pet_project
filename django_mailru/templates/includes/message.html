@@ -1,0 +1,24 @@
+﻿<hr>
+<h3>ОТ: <a href="{% url 'users:profile' mail.sender_id.id %}">{{ mail.sender_id.name }} {{ mail.sender_id.lastname }}</a></h3>
+<h3>КОМУ: <a href="{% url 'users:profile' mail.recipient_id.id %}">{{ mail.recipient_id.name }} {{ mail.recipient_id.lastname }}</a></h3>
+<h3>Тема: {{ mail.title }}</h3>
+<p>{{ mail.text|truncatewords:5 }} <a href="{% url 'mail:mail' mail.id %}">читать</a></p>
+<h3><a href="{% url 'mail:edit' mail.id %}">Редактировать</a></h3>
+{% if mail.is_basket == True %}
+    <h3><a href="{% url 'mail:basket_out' mail.id %}">Из корзины</a></h3>
+    <h3><a href="{% url 'mail:delete' mail.id %}">Удалить</a></h3>
+{% else %}
+    <h3><a href="{% url 'mail:basket_add' mail.id %}">В корзину</a></h3>
+{% endif %}
+{% if mail.is_basket != True %}
+    {% if mail.is_archive == True %}
+        <h3><a href="{% url 'mail:archive_out' mail.id %}">Из архива</a></h3>
+    {% else %}
+        <h3><a href="{% url 'mail:archive_add' mail.id %}">В архив</a></h3>
+    {% endif %}
+    {% if mail.is_viewed == True %}
+        <small>Прочитано</small>
+    {% else %}
+        <small>Непрочитано</small>
+    {% endif %}
+{% endif %}

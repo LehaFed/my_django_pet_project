@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Сообщение</h1>
+    <h2>От: <a href="{% url 'users:profile' message.sender_id.id %}">{{ message.sender_id.name }} {{ message.sender_id.lastname }}</a></h2>
+    <h2>Кому: <a href="{% url 'users:profile' message.recipient_id.id %}">{{ message.recipient_id.name}} {{ message.recipient_id.lastname}}</a></h2>
+    <h2>Прочитано</h2>
+    <h3>Тема: {{ message.title }}<h3>
+    <h3>Текст сообщения:</h3>
+    <p>{{ message.text }}</p>
+{% endblock %}

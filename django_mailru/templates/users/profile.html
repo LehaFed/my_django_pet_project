@@ -1,0 +1,143 @@
+﻿{% extends "base.html" %}
+{% block content %}
+    <head>
+        <meta charset="UTF-8">
+        <title>Р РµР¶РёРјС‹</title>
+
+        <style>
+            /* ===== РћР‘Р©РР™ РЎРўРР›Р¬ РЎРўР РђРќРР¦Р« ===== */
+            body {
+                font-family: Arial, sans-serif;
+                background: #f4f6f9;
+                margin: 0;
+                padding: 30px;
+            }
+
+            .container {
+                max-width: 800px;
+                margin: 0 auto;
+            }
+
+            /* ===== Р—РђР“РћР›РћР’РћРљ ===== */
+            h1 {
+                text-align: center;
+                margin-bottom: 20px;
+            }
+
+            /* ===== РљРќРћРџРљР ===== */
+            .buttons {
+                display: flex;
+                gap: 10px;
+                justify-content: center;
+                margin-bottom: 20px;
+            }
+
+            .mode-btn {
+                padding: 10px 20px;
+                border: none;
+                border-radius: 8px;
+                background: #e0e0e0;
+                cursor: pointer;
+                transition: 0.3s;
+            }
+
+            .mode-btn:hover {
+                background: #d5d5d5;
+            }
+
+            .mode-btn.active-btn {
+                background: #4CAF50;
+                color: white;
+            }
+
+            /* ===== РљРћРќРўР•РќРў ===== */
+            .content-box {
+                background: white;
+                border-radius: 12px;
+                padding: 20px;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+                min-height: 120px;
+            }
+
+            /* ===== Р Р•Р–РРњР« ===== */
+            .mode-block {
+                display: none;
+                animation: fadeIn 0.3s ease;
+            }
+
+            .mode-block.active {
+                display: block;
+            }
+
+            /* ===== РђРќРРњРђР¦РРЇ ===== */
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(5px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+        </style>
+    </head>
+    <body>
+    <div class="container">
+        <h1>РџСЂРѕС„РёР»СЊ</h1>
+        <h2>{{ user.name }} {{ user.lastname }}</h2>
+        <!-- ===================== -->
+        <!-- рџ” РљРќРћРџРљР -->
+        <!-- ===================== -->
+        <!-- Р­С‚Рё РєРЅРѕРїРєРё РїРµСЂРµРєР»СЋС‡Р°СЋС‚ СЂРµР¶РёРј -->
+        <div class="buttons">
+            <button class="mode-btn active-btn" onclick="showMode('mode1', this)"><a href='?tab=sender'>РСЃС…РѕРґСЏС‰РёРµ</a></button>
+            <button class="mode-btn" onclick="showMode('mode2', this)"><a href='?tab=recipient'>Р’С…РѕРґСЏС‰РёРµ</a></button>
+            <button class="mode-btn" onclick="showMode('mode3', this)"><a href='?tab=all'>Р’РµСЃСЊ СЏС‰РёРє</a></button>
+        </div>
+
+
+        <!-- ===================== -->
+        <!-- рџ“¦ РћР‘Р©РР™ РљРћРќРўР•Р™РќР•Р  -->
+        <!-- ===================== -->
+        <div class="content-box">
+
+            <!-- рџ”№ Р Р•Р–РРњ 1 -->
+            <div id="mode1" class="mode-block active">
+                <!-- РЎР®Р”Рђ Р’РЎРўРђР’Р›РЇР•РЁР¬ Р”РђРќРќР«Р• -->
+                {% include 'includes/list_mail.html' %}
+            </div>
+
+            <!-- рџ”№ Р Р•Р–РРњ 2 -->
+            <div id="mode2" class="mode-block">
+                <!-- Р”Р РЈР“РћР™ РљРћРќРўР•РќРў -->
+                {% include 'includes/list_mail.html' %}
+            </div>
+
+            <!-- рџ”№ Р Р•Р–РРњ 3 -->
+            <div id="mode3" class="mode-block">
+                <!-- Р•Р©РЃ РљРћРќРўР•РќРў -->
+                {% include 'includes/list_mail.html' %}
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ===================== -->
+    <!-- вљ™пёЏ JAVASCRIPT -->
+    <!-- ===================== -->
+    <script>
+        function showMode(modeId, btn) {
+
+            // 1. РЎРєСЂС‹РІР°РµРј РІСЃРµ Р±Р»РѕРєРё
+            let blocks = document.querySelectorAll('.mode-block');
+            blocks.forEach(block => block.classList.remove('active'));
+
+            // 2. РџРѕРєР°Р·С‹РІР°РµРј РЅСѓР¶РЅС‹Р№
+            document.getElementById(modeId).classList.add('active');
+
+            // 3. РЈР±РёСЂР°РµРј Р°РєС‚РёРІРЅСѓСЋ РєРЅРѕРїРєСѓ
+            let buttons = document.querySelectorAll('.mode-btn');
+            buttons.forEach(b => b.classList.remove('active-btn'));
+
+            // 4. РџРѕРґСЃРІРµС‡РёРІР°РµРј РЅР°Р¶Р°С‚СѓСЋ
+            btn.classList.add('active-btn');
+        }
+    </script>
+    {% endblock %}
